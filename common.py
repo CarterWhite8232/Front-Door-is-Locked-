@@ -13,7 +13,7 @@ EVENTS = BASE / "events"
 CFG = BASE / "lock_cfg.json"
 
 W, H = 640, 480          # capture size
-DET = (320, 240)         # YuNet input size (faster than full res, same aspect ratio)
+DET = (480, 360)         # YuNet input size (faster than full res, same aspect ratio)
 SCALE = W / DET[0]
 
 for d in (KNOWN, REFS / "locked", REFS / "unlocked", EVENTS):
@@ -61,7 +61,7 @@ def load_models():
     for m in (yunet, sface):
         if not m.exists():
             raise SystemExit(f"Missing {m} - run: bash download_models.sh")
-    det = cv2.FaceDetectorYN.create(str(yunet), "", DET, 0.7, 0.3, 5000)
+    det = cv2.FaceDetectorYN.create(str(yunet), "", DET, 0.5, 0.3, 5000)
     rec = cv2.FaceRecognizerSF.create(str(sface), "")
     return det, rec
 
