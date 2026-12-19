@@ -18,7 +18,7 @@ camera frame ──┬─ every 3rd frame ─► YuNet: find faces ─► SFace:
 
 | Part | Method |
 | --- | --- |
-| Face detection | [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) (OpenCV Zoo, ~230 KB ONNX), run on a 320×240 copy of each frame |
+| Face detection | [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) (OpenCV Zoo, ~230 KB ONNX), run on a 480×360 copy of each frame |
 | Face recognition | [SFace](https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface) (OpenCV Zoo, ~37 MB ONNX): each face is aligned and turned into a 128-number vector, then matched to enrolled people by cosine similarity (threshold 0.363) |
 | Identity per visit | Every analyzed frame votes; a known name needs ≥ 2 votes and ≥ 30% of the visit's votes, otherwise "unknown" |
 | Deadbolt state | No sensor: a nearest-neighbor comparison of the deadbolt region against your own reference photos, normalized for brightness. Door open, blocked view or darkness reads as "uncertain" and never changes the state |
@@ -39,7 +39,7 @@ camera frame ──┬─ every 3rd frame ─► YuNet: find faces ─► SFace:
 | --- | --- | --- |
 | `common.py` | Shared code: camera, model loading, face detection and embedding, deadbolt crop | — |
 | `enroll.py` | Enroll a person from the live camera (20 samples) | Laptop or Pi |
-| `enroll_photos.py` | Enroll a person from a folder of photos | Laptop or Pi |
+
 | `test_recognize.py` | Live recognition demo: names, scores, FPS | Laptop or Pi |
 | `calibrate.py` | Draw the deadbolt box and capture locked/unlocked reference photos | Pi, camera in final position |
 | `lockstate.py` | Deadbolt classifier | — |
